@@ -1,4 +1,25 @@
 describe('Financial controller tests', function() {
+  ['candlestick', 'ohlc'].forEach(function(type) {
+    it('should include the ' + type + ' at the x-axis maximum when scaling the y-axis', function() {
+      const chart = window.acquireChart({
+        type,
+        data: {
+          datasets: [{
+            data: [
+              {x: 1, o: 50, h: 60, l: 40, c: 55},
+              {x: 2, o: 50, h: 80, l: 20, c: 55},
+              {x: 3, o: 50, h: 90, l: 10, c: 55}
+            ]
+          }]
+        },
+        options: {scales: {x: {max: 2}, y: {bounds: 'data'}}}
+      });
+
+      expect(chart.scales.y.min).toBe(20);
+      expect(chart.scales.y.max).toBe(80);
+    });
+  });
+
   it('Should create candlestick elements for each data item during initialization', function() {
     var chart = window.acquireChart({type: 'candlestick',
       data: {
