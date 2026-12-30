@@ -104,7 +104,7 @@ export class FinancialController extends BarController {
       return {min: _parsed[0][axis], max: _parsed[_parsed.length - 1][axis]};
     }
 
-    const newParsedData = _parsed.filter(({x}) => x >= otherMin && x < otherMax);
+    const newParsedData = _parsed.filter(({x}) => x >= otherMin && x <= otherMax);
 
     let min = Number.POSITIVE_INFINITY;
     let max = Number.NEGATIVE_INFINITY;
